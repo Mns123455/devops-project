@@ -1,4 +1,5 @@
 
+
 pipeline {
     agent any
 
@@ -12,7 +13,6 @@ pipeline {
     }
 
     stages {
-
         stage('Git Checkout') {
             steps {
                 echo 'Checking out source code'
@@ -22,25 +22,31 @@ pipeline {
 
         stage('Maven Build') {
             steps {
-                bat 'mvn clean package -DskipTests'
+                dir('DevOps-Project-01/Java-Login-App') {
+                    bat 'mvn clean package -DskipTests'
+                }
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube') {
-                    bat '''
-                    mvn sonar:sonar ^
-                    -Dsonar.projectKey=java-login-app ^
-                    -Dsonar.projectName=Java-Login-App
-                    '''
+                dir('DevOps-Project-01/Java-Login-App') {
+                    withSonarQubeEnv('SonarQube') {
+                        bat '''
+                        mvn sonar:sonar ^
+                        -Dsonar.projectKey=java-login-app ^
+                        -Dsonar.projectName=Java-Login-App
+                        '''
+                    }
                 }
             }
         }
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t java-login-app:v1 .'
+                dir('DevOps-Project-01/Java-Login-App') {
+                    bat 'docker build -t java-login-app:v1 .'
+                }
             }
         }
 
