@@ -26,17 +26,15 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube') {
-                    bat '''
-                    mvn sonar:sonar ^
-                    -Dsonar.projectKey=java-login-app ^
-                    -Dsonar.projectName=Java-Login-App
-                    '''
-                }
-            }
+stage('SonarQube Analysis') {
+    steps {
+        withSonarQubeEnv('SonarQube') {
+            bat '''
+            mvn -U org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar -Dsonar.projectKey=java-login-app -Dsonar.projectName=Java-Login-App
+            '''
         }
+    }
+}
 
         stage('Docker Build') {
             steps {
