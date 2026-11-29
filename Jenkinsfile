@@ -27,12 +27,22 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
-            steps {
-                dir('DevOps-Project-01/Java-Login-App') {
-                    withSonarQubeEnv('SonarQube') {
-                        bat 'mvn sonar:sonar -Dsonar.projectKey=java-login-app -Dsonar.projectName=Java-Login-App'
-                    }
+        
+            
+stage('SonarQube Analysis') {
+    steps {
+        withSonarQubeEnv('SonarQube') {
+            bat '''
+            mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar -Dsonar.projectKey=java-login-app
+            '''
+        }
+    }
+}
+    
+                    
+                        
+           
+        
                 }
             }
         }
